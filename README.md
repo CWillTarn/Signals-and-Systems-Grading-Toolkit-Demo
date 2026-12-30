@@ -1,6 +1,16 @@
 # Signals and Systems Grading Toolkit
 
-**Camila Carvalho de Moura** · Python · NumPy · Matplotlib · PySide6 · pytest
+**Developed by Camila Carvalho de Moura, PhD**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
+![PySide6](https://img.shields.io/badge/PySide6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+
+![Tests](https://img.shields.io/badge/Tests-397%20Passed-success)
+![Status](https://img.shields.io/badge/Status-Active%20Development-blue)
+![Source](https://img.shields.io/badge/Source%20Code-Private-red)
 
 In my Signals and Systems assignments, each student works with a different set of signal parameters. Checking a solution starts with reconstructing that particular problem. I built this desktop application to generate the corresponding equations, plots and numerical results from a single registration number (RU).
 
