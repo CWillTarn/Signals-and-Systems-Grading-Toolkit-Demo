@@ -1,64 +1,36 @@
 # Signals and Systems Grading Toolkit
 
-**Developed by Camila Carvalho de Moura, PhD**
+**Camila Carvalho de Moura** · Python · NumPy · Matplotlib · PySide6 · pytest
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
-![PySide6](https://img.shields.io/badge/PySide6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+In my Signals and Systems assignments, each student works with a different set of signal parameters. Checking a solution starts with reconstructing that particular problem. I built this desktop application to generate the corresponding equations, plots and numerical results from a single registration number (RU).
 
-![Local tests](https://img.shields.io/badge/Local%20tests-572%20passed-success)
-![Status](https://img.shields.io/badge/Status-Active%20Development-blue)
-![Source](https://img.shields.io/badge/Source%20Code-Private-red)
+## Instructor workflow
 
-Each student in my Signals and Systems assignments works with a different set of parameters. I built this Python desktop application to reconstruct the assigned signals from a registration number (RU), so I can compare a submission with its own reference and record observations for each signal.
+1. Enter an RU. The application validates and normalizes the identifier, then derives the assignment parameters.
+2. Open **Continuous** to inspect the time-domain signals and their numerical convolution.
+3. Switch to **Discrete A** or **Discrete B** to compare sample values and indices with the submitted solution.
+4. Select **Copy Grading Reference** to copy the numerical reference for review.
 
-![Interface tour showing continuous signals, the numerical report and both discrete exercises](Signals-Tour.gif)
+The instructor reviews the student's reasoning and assigns the grade.
 
-## Continuous Signals
+## Why the sample indices matter
 
-All four application screenshots use the same fictitious RU, **1234567**. Select **Generate grading reference** to calculate the parameters. The five plots share a time axis, making it easier to trace how changes in the first four signals affect the combined signal.
+A student can calculate every convolution value correctly and still place the output at the wrong indices. Consider this short, hand-calculated example illustrating what an instructor checks.
 
-$$p(t) = x(t) - y(t) + v(t) - w(t)$$
+| Sequence | First index | Values in order | Last index |
+| --- | ---: | --- | ---: |
+| Input x | −1 | 1, 2, 1 | 1 |
+| Input h | 0 | 1, −1 | 1 |
+| Convolution x ∗ h | −1 | 1, 1, −1, −1 | 2 |
 
-![Five aligned waveforms with individual evaluation and observation fields](continuous.webp)
+The output starts at −1 + 0 = −1. Plotting the same four values from 0 to 3 shifts the entire result one sample to the right. The discrete plots and numerical reference let me check both the values and their positions.
 
-For example, at t = −7 s, w(t) switches on. Its upward jump appears as a downward jump in p(t) because the combination subtracts w(t).
+## Development status
 
-## Discrete Signals
+The desktop workflow is functional. A local pytest run on December 21, 2026 reported **397 passing tests**. This historical result applies to the version tested that day.
 
-### Exercise A
+I am exploring image processing with OpenCV to help compare submitted plots with the generated reference. This work is experimental.
 
-Select **Exercise A** or **Exercise B** to review the corresponding sequences. In Exercise A below, the three input plots span indices −4 through 4. The convolution output spans −8 through 8. Its first nonzero sample occurs at −3, so checking amplitudes alone would miss a shift in the submitted plot.
+## Repository scope
 
-![Exercise A showing x, h1, h2 and the output ya on indexed stem plots](exercise-a.webp)
-
-### Exercise B
-
-The open menu shows how I assess each signal separately. For example, if a submission has the right amplitudes but shifted indices, I can select **Partially correct** and explain the shift in the observation field. **Missing** distinguishes an omitted answer from one I have yet to review.
-
-![Exercise B with the evaluation menu open for x[n] and the output yb[n] at bottom right](exercise-b.webp)
-
-## Numerical Reference
-
-The report lists the original and normalized RU, parameters, equations, sample indices and signal values. **Copy Grading Reference** copies the report for use during review. The instructor makes the grading decision.
-
-![Numerical report for the same example with equations and indexed sequences](reference.webp)
-
-## Local test history
-
-| Date | Passing pytest tests | Run time |
-| --- | ---: | ---: |
-| 2026-12-30 | 572 | 2.75 s |
-| 2026-12-21 | 397 | — |
-
-The latest local run used `python -m pytest -q`. The badge records that run and is updated manually.
-
-![PyCharm terminal showing 572 tests passed in 2.75 seconds](pytest-results.webp)
-
-## Development and access
-
-I am exploring OpenCV for comparing submitted plots with reference plots. This work is experimental.
-
-This repository contains documentation and screenshots only. The source code and test suite remain private.
+This repository documents the application. The implementation and test suite are private. The example above uses synthetic data and contains no student records.
